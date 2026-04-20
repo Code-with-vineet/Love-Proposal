@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Varsha 💖 Will You Be My Forever?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe3f0 0%, #ffd3e4 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: floatHeart 12s infinite ease-in-out;
+            color: #ff90b5;
+            user-select: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.4; }
+            100% {
+                transform: translateY(-20vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* main proposal card */
+        .proposal-card {
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 252, 250, 0.96);
+            backdrop-filter: blur(4px);
+            border-radius: 56px;
+            box-shadow: 0 30px 50px rgba(255, 80, 120, 0.25), 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.8rem 2.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 200, 215, 0.9);
+            text-align: center;
+        }
+
+        /* sticker illustration */
+        .sticker-pack {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sticker {
+            background: #fff0f5;
+            border-radius: 100px;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 12px rgba(255, 100, 130, 0.15);
+            border: 1px solid #ffbfd5;
+            animation: bounceSoft 3s infinite ease;
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .sticker span {
+            font-size: 2rem;
+        }
+
+        .sticker p {
+            font-weight: 600;
+            color: #e85d8e;
+            font-size: 0.9rem;
+        }
+
+        /* heading with name */
+        .name-heading {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff7196, #ffac6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 10px 0 5px;
+            letter-spacing: 2px;
+            animation: gentlePulse 2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0% { filter: drop-shadow(0 0 2px #ffb7c5);}
+            50% { filter: drop-shadow(0 0 15px #ff90b0);}
+            100% { filter: drop-shadow(0 0 2px #ffb7c5);}
+        }
+
+        .subtitle {
+            color: #e2739a;
+            font-weight: 500;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* romantic letter box */
+        .love-letter {
+            background: #fff7f9;
+            border-radius: 48px;
+            padding: 28px 22px;
+            margin: 20px 0;
+            box-shadow: 0 12px 22px rgba(255, 100, 130, 0.12);
+            border: 2px solid #ffe2ed;
+            transition: all 0.3s;
+        }
+
+        .love-letter p {
+            font-size: 1.22rem;
+            color: #b44c6e;
+            margin: 18px 0;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .heart-icon {
+            color: #ff809f;
+            font-size: 1.5rem;
+            margin: 0 5px;
+            display: inline-block;
+            animation: tinyBeat 1.4s infinite;
+        }
+
+        @keyframes tinyBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* big question */
+        .big-question {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e85d8e;
+            background: #ffecf2;
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 80px;
+            margin: 15px 0 20px;
+            box-shadow: 0 4px 12px #ffd0dd;
+        }
+
+        /* yes / no buttons */
+        .choice-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 20px 0 15px;
+            flex-wrap: wrap;
+        }
+
+        .proposal-btn {
+            font-size: 1.5rem;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 7px 0 #d6a3b7;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .yes-btn {
+            background: #ffb7cd;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-4px);
+            background: #ff9ebb;
+            box-shadow: 0 11px 0 #c28ba2;
+        }
+
+        .no-btn {
+            background: #ffe2ec;
+            color: #c2537a;
+        }
+
+        .no-btn:hover {
+            transform: translateY(-3px);
+            background: #ffd5e2;
+            box-shadow: 0 9px 0 #c28ba2;
+        }
+
+        /* response message area */
+        .response-area {
+            margin-top: 25px;
+            min-height: 90px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #d4688f;
+            padding: 10px;
+        }
+
+        /* love forever footer */
+        .forever-footer {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f5a3c2, #ff88ae);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-top: 2px dashed #ffbfd0;
+            padding-top: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        /* sparkle effect */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffefc0, #ffb3cc);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 9999;
+            filter: blur(1px);
+        }
+
+        /* heart rain on yes */
+        .floating-heart-burst {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.8rem;
+            animation: floatUp 1.6s ease-out forwards;
+            z-index: 10000;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-150px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .proposal-card { padding: 1.5rem; }
+            .name-heading { font-size: 2.2rem; }
+            .love-letter p { font-size: 1rem; }
+            .big-question { font-size: 1.4rem; padding: 8px 20px; }
+            .proposal-btn { font-size: 1.1rem; padding: 8px 24px; }
+            .sticker span { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHeartsContainer"></div>
+
+<div class="proposal-card" id="proposalCard">
+    <!-- sticker-style illustration (cute teddy & couple vibe) -->
+    <div class="sticker-pack">
+        <div class="sticker">
+            <span>🧸💗</span>
+            <p>teddy love</p>
+        </div>
+        <div class="sticker">
+            <span>🐻‍❄️🌸</span>
+            <p>sweet duo</p>
+        </div>
+        <div class="sticker">
+            <span>💕✨</span>
+            <p>forever</p>
+        </div>
+    </div>
+
+    <!-- heading with her name: Varsha -->
+    <div class="name-heading">
+        🌷 Varsha 🌷
+    </div>
+    <div class="subtitle">
+        <i class="fas fa-star"></i> my sunshine, my heart <i class="fas fa-star"></i>
+    </div>
+
+    <!-- sweet, cute love message / proposal letter -->
+    <div class="love-letter">
+        <p><i class="fas fa-heart heart-icon"></i> Every little thing about you makes my world softer and brighter. From your giggles to your sweet little texts — you're my favorite daydream. <i class="fas fa-heart heart-icon"></i></p>
+        <p>🌸 You're like a warm cup of cocoa on a rainy day, the prettiest pink in a sunset, and the most adorable human I've ever known. 🌸</p>
+        <p>🐻 Varsha, I don't just like you — I absolutely adore you. Every single day with you feels like a cozy, romantic fairytale. 🐻</p>
+        <p>💖 You make my heart dance, my soul smile, and my world complete. I want to hold your hand, make you laugh until you cry, and give you forehead kisses forever. 💖</p>
+        <p>✨ So here's the biggest question my heart has ever asked... ✨</p>
+    </div>
+
+    <div class="big-question">
+        💍 Will you be my always? 💍
+    </div>
+
+    <div class="choice-buttons">
+        <button class="proposal-btn yes-btn" id="yesButton"><i class="fas fa-check-circle"></i> Yes, forever! 💖</button>
+        <button class="proposal-btn no-btn" id="noButton"><i class="fas fa-heart-broken"></i> (Can't say no 💘)</button>
+    </div>
+
+    <div id="responseMessage" class="response-area"></div>
+
+    <div class="forever-footer">
+        <i class="fas fa-infinity"></i> I love you forever & beyond 💘 <i class="fas fa-heartbeat"></i>
+    </div>
+</div>
+
+<script>
+    // DOM elements
+    const yesBtn = document.getElementById('yesButton');
+    const noBtn = document.getElementById('noButton');
+    const responseDiv = document.getElementById('responseMessage');
+    const proposalCard = document.getElementById('proposalCard');
+
+    // ---------- Sweet and funny responses for the "No" button (impossible to actually say no) ----------
+    const noMessages = [
+        "Oops! That button is just for fun 😘 You can't say no to this much love!",
+        "Hehe nice try! But the 'No' button only leads to more hugs 🤗💕",
+        "Sorry! The universe says you can only click YES when it comes to me 🌸",
+        "Nice attempt, cutie! But my heart refuses to accept a 'no' 😜💖",
+        "Awww, that button is broken (by magic of love)! Only YES works ✨",
+        "You're so silly! Click YES and make me the happiest person alive 💗",
+        "Varsha, you know you want to say YES! 😘💖",
+        "That button is just for decoration, my love! 💕"
+    ];
+
+    let noClickCount = 0;
+
+    // ---------- Function to create sparkles around an element ----------
+    function createSparklesAround(element) {
+        const rect = element.getBoundingClientRect();
+        for (let i = 0; i < 12; i++) {
+            const spark = document.createElement('div');
+            spark.classList.add('sparkle');
+            const x = rect.left + rect.width / 2 + (Math.random() - 0.5) * 70;
+            const y = rect.top + rect.height / 2 + (Math.random() - 0.5) * 50;
+            spark.style.left = `${x}px`;
+            spark.style.top = `${y}px`;
+            spark.style.width = `${Math.random() * 8 + 4}px`;
+            spark.style.height = spark.style.width;
+            spark.style.background = `radial-gradient(circle, #ffe0b5, #ffaac4)`;
+            spark.style.opacity = '0.9';
+            document.body.appendChild(spark);
+            let opacity = 0.9;
+            const timer = setInterval(() => {
+                opacity -= 0.07;
+                spark.style.opacity = opacity;
+                if (opacity <= 0) {
+                    clearInterval(timer);
+                    spark.remove();
+                }
+            }, 30);
+            setTimeout(() => {
+                if (spark.parentNode) spark.remove();
+            }, 700);
+        }
+    }
+
+    // burst of floating hearts (YES celebration)
+    function burstHearts() {
+        const heartSymbols = ['❤️', '💖', '💕', '💗', '💘', '🌸', '✨', '💓'];
+        for (let i = 0; i < 45; i++) {
+            const heartEl = document.createElement('div');
+            heartEl.classList.add('floating-heart-burst');
+            const randomHeart = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heartEl.innerHTML = randomHeart;
+            heartEl.style.left = `${Math.random() * window.innerWidth}px`;
+            heartEl.style.bottom = '-30px';
+            heartEl.style.fontSize = `${Math.random() * 28 + 18}px`;
+            heartEl.style.animationDuration = `${Math.random() * 1.5 + 1.2}s`;
+            document.body.appendChild(heartEl);
+            setTimeout(() => heartEl.remove(), 1600);
+        }
+        // also create extra sparkles all over
+        for (let s = 0; s < 30; s++) {
+            const extraSpark = document.createElement('div');
+            extraSpark.classList.add('sparkle');
+            extraSpark.style.left = `${Math.random() * window.innerWidth}px`;
+            extraSpark.style.top = `${Math.random() * window.innerHeight}px`;
+            extraSpark.style.width = `${Math.random() * 6 + 3}px`;
+            extraSpark.style.background = '#ffbfa0';
+            document.body.appendChild(extraSpark);
+            setTimeout(() => extraSpark.remove(), 500);
+        }
+    }
+
+    // beautiful proposal accepted message
+    function handleYes() {
+        // disable buttons to prevent double celebration
+        yesBtn.disabled = true;
+        noBtn.disabled = true;
+        yesBtn.style.opacity = '0.7';
+        noBtn.style.opacity = '0.7';
+        yesBtn.style.transform = 'scale(0.98)';
+        
+        responseDiv.innerHTML = `
+            <div style="background: #fff0f5; border-radius: 48px; padding: 18px; animation: fadeUp 0.6s ease;">
+                <i class="fas fa-heart" style="color:#ff5f8e; font-size: 2rem;"></i>
+                <p style="font-size: 1.5rem; font-weight: bold; margin: 8px 0;">💗 YAAAY! 💗</p>
+                <p style="font-size: 1.1rem;">You just made my whole world complete, Varsha! I love you more than all the stars in the sky! ✨🌙</p>
+                <p style="font-size: 1.2rem; margin-top: 8px;">💍 From this moment, it's you and me forever. My heart is yours! 💘</p>
+                <p><i class="fas fa-smile-wink"></i> You're my forever person, my cutie pie, my everything! 🌸</p>
+            </div>
+        `;
+        // burst hearts and sparkles
+        burstHearts();
+        createSparklesAround(yesBtn);
+        // extra floating hearts message
+        const floatingMsg = document.createElement('div');
+        floatingMsg.innerText = '💖 Varsha + Me = Infinite Love 💖';
+        floatingMsg.style.position = 'fixed';
+        floatingMsg.style.bottom = '30%';
+        floatingMsg.style.left = '50%';
+        floatingMsg.style.transform = 'translateX(-50%)';
+        floatingMsg.style.backgroundColor = '#ffecf0';
+        floatingMsg.style.color = '#d45a82';
+        floatingMsg.style.padding = '12px 24px';
+        floatingMsg.style.borderRadius = '50px';
+        floatingMsg.style.fontWeight = 'bold';
+        floatingMsg.style.fontSize = '1.2rem';
+        floatingMsg.style.zIndex = '10001';
+        floatingMsg.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+        floatingMsg.style.border = '2px solid #ffb7cd';
+        floatingMsg.style.animation = 'fadeUp 0.4s ease';
+        document.body.appendChild(floatingMsg);
+        setTimeout(() => floatingMsg.remove(), 3000);
+        
+        // also add a cute bouncing effect to card
+        proposalCard.style.animation = 'bounceSoft 0.5s ease';
+        setTimeout(() => { proposalCard.style.animation = ''; }, 500);
+    }
+
+    // handle No button: playful responses and it never actually accepts "no"
+    function handleNo() {
+        createSparklesAround(noBtn);
+        // random cute refusal message
+        const randomMsg = noMessages[Math.floor(Math.random() * noMessages.length)];
+        responseDiv.innerHTML = `
+            <div style="background: #ffeef4; border-radius: 40px; padding: 14px; animation: shake 0.3s ease-in-out 0s 2;">
+                <i class="fas fa-grin-tongue-squint" style="color:#e85d8e;"></i> ${randomMsg}
+                <div><i class="fas fa-heart" style="color:#ff809f;"></i> My heart only knows YES when it comes to you! <i class="fas fa-heart"></i></div>
+            </div>
+        `;
+        // Also move the No button slightly to be extra playful
+        noBtn.style.transform = 'translateX(8px)';
+        setTimeout(() => { noBtn.style.transform = ''; }, 200);
+        noClickCount++;
+        if (noClickCount >= 3) {
+            // extra cute: add a little floating message
+            const extraHint = document.createElement('div');
+            extraHint.innerText = "💕 Just click YES already, you adorable Varsha! 💕";
+            extraHint.style.position = 'fixed';
+            extraHint.style.bottom = '100px';
+            extraHint.style.left = '50%';
+            extraHint.style.transform = 'translateX(-50%)';
+            extraHint.style.backgroundColor = '#ffd9e6';
+            extraHint.style.padding = '8px 20px';
+            extraHint.style.borderRadius = '40px';
+            extraHint.style.fontWeight = 'bold';
+            extraHint.style.color = '#c95a7f';
+            extraHint.style.zIndex = '1000';
+            document.body.appendChild(extraHint);
+            setTimeout(() => extraHint.remove(), 2000);
+        }
+        // No never disables the yes button, keep it enabled
+        // also add a funny wiggle to the yes button to encourage click
+        yesBtn.style.animation = 'shake 0.4s ease';
+        setTimeout(() => { yesBtn.style.animation = ''; }, 400);
+    }
+
+    // Add CSS keyframes dynamically for shake
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-3px); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // ---------- background floating hearts generator ----------
+    function initFloatingHearts() {
+        const container = document.getElementById('floatingHeartsContainer');
+        const heartIcons = ['❤️', '💖', '💕', '💗', '💓', '🌸', '✨', '💘'];
+        for (let i = 0; i < 55; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.fontSize = `${Math.random() * 26 + 12}px`;
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDuration = `${Math.random() * 16 + 8}s`;
+            heart.style.animationDelay = `${Math.random() * 15}s`;
+            heart.style.opacity = Math.random() * 0.5 + 0.1;
+            container.appendChild(heart);
+        }
+        // occasionally add new hearts
+        setInterval(() => {
+            if (Math.random() > 0.75) {
+                const newHeart = document.createElement('div');
+                newHeart.classList.add('heart-float');
+                newHeart.innerHTML = ['💖', '💕', '💗', '🌸', '✨'][Math.floor(Math.random() * 5)];
+                newHeart.style.fontSize = `${Math.random() * 20 + 14}px`;
+                newHeart.style.left = `${Math.random() * 100}%`;
+                newHeart.style.animationDuration = `${Math.random() * 12 + 6}s`;
+                newHeart.style.opacity = '0.4';
+                container.appendChild(newHeart);
+                setTimeout(() => { if (newHeart.parentNode) newHeart.remove(); }, 12000);
+            }
+        }, 3500);
+    }
+
+    // double-click anywhere creates floating hearts
+    function addDoubleClickHearts() {
+        document.body.addEventListener('dblclick', (e) => {
+            for (let i = 0; i < 6; i++) {
+                const dblHeart = document.createElement('div');
+                dblHeart.classList.add('floating-heart-burst');
+                dblHeart.innerHTML = ['❤️', '💖', '💘', '🌸'][Math.floor(Math.random() * 4)];
+                dblHeart.style.left = `${e.clientX + (Math.random() - 0.5) * 50}px`;
+                dblHeart.style.top = `${e.clientY + (Math.random() - 0.5) * 40}px`;
+                dblHeart.style.fontSize = `${Math.random() * 24 + 18}px`;
+                dblHeart.style.animation = 'floatUp 1s ease-out forwards';
+                document.body.appendChild(dblHeart);
+                setTimeout(() => dblHeart.remove(), 1000);
+            }
+        });
+    }
+
+    // small hover effect on card
+    proposalCard.addEventListener('mouseenter', () => {
+        proposalCard.style.transform = 'scale(1.01)';
+        proposalCard.style.transition = 'transform 0.2s';
+    });
+    proposalCard.addEventListener('mouseleave', () => {
+        proposalCard.style.transform = 'scale(1)';
+    });
+
+    // initial sparkling on load
+    window.addEventListener('load', () => {
+        initFloatingHearts();
+        addDoubleClickHearts();
+        // add small sparkle greeting
+        setTimeout(() => {
+            const greetSpark = document.createElement('div');
+            greetSpark.innerText = '🌸 For you, my lovely Varsha 🌸';
+            greetSpark.style.position = 'fixed';
+            greetSpark.style.top = '15px';
+            greetSpark.style.left = '50%';
+            greetSpark.style.transform = 'translateX(-50%)';
+            greetSpark.style.backgroundColor = '#fff0f5';
+            greetSpark.style.padding = '6px 18px';
+            greetSpark.style.borderRadius = '40px';
+            greetSpark.style.fontWeight = '500';
+            greetSpark.style.color = '#e2739a';
+            greetSpark.style.fontSize = '0.9rem';
+            greetSpark.style.zIndex = '1000';
+            greetSpark.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+            document.body.appendChild(greetSpark);
+            setTimeout(() => greetSpark.remove(), 3000);
+        }, 500);
+    });
+
+    // attach event listeners
+    yesBtn.addEventListener('click', handleYes);
+    noBtn.addEventListener('click', handleNo);
+</script>
+</body>
+</html>
